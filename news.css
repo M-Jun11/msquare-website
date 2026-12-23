@@ -18,6 +18,7 @@
   font-family: 'Instrument Sans', 'Noto Sans JP', sans-serif;
   font-size: 0.9rem; font-weight: 500; color: var(--teal); padding-top: 2px;
 }
+.news-img { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 10px; border-radius: 8px; }
 .news-text { font-size: 0.96rem; line-height: 1.9; color: var(--gray-700); white-space: pre-line; overflow-wrap: anywhere; }
 .news-link {
   display: inline-block; margin-top: 6px;

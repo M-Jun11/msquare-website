@@ -22,6 +22,16 @@
     p.className = 'news-text';
     p.textContent = n.text; // 改行は CSS（white-space: pre-line）で見せる
     body.appendChild(p);
+    if (n.image) {
+      var im = document.createElement('img');
+      im.className = 'news-img';
+      im.src = n.image;
+      im.alt = n.alt;
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      if (n.width && n.height) { im.width = n.width; im.height = n.height; }
+      body.appendChild(im);
+    }
     if (n.url) {
       var u = new URL(n.url, location.href);
       var a = document.createElement('a');
@@ -45,6 +55,7 @@
   function valid(n) {
     if (!n || typeof n.text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(n.date || '')) return false;
     if (n.url && !/^(https?:\/\/|\/)/.test(n.url)) return false;
+    if (n.image && (!/^\/images\/news\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(n.image) || typeof n.alt !== 'string' || !n.alt)) n.image = null; // 画像はサイト内の /images/news/ だけ・alt 必須
     return true;
   }
 
